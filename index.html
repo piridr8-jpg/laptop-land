@@ -2,307 +2,317 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAPTOP LAND | فروشگاه لپ‌تاپ</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#f4f7ff;font-family:Tahoma,Arial,sans-serif}
-header{background:#101a2c;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #263751}
-.logo{font-size:23px;font-weight:bold;color:#48baff}
-button{border:0;border-radius:9px;padding:11px 17px;background:#168de0;color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.85}
-.secondary{background:#24354e}
-.danger{background:#c53c50}
-.container{max-width:1150px;margin:auto;padding:25px 18px}
-.hero{padding:35px 25px;background:linear-gradient(120deg,#102b4b,#111a2b);border-radius:18px;margin-bottom:25px}
-.hero h1{font-size:30px;margin:0 0 12px}
-.hero p{color:#b7c8dc;line-height:2}
-input,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #344b68;border-radius:9px;background:#101a2b;color:white;font:inherit}
-input:focus,textarea:focus{outline:1px solid #48baff}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.filters input{max-width:350px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.product{background:#111b2d;border:1px solid #263953;border-radius:15px;overflow:hidden}
-.product img{width:100%;height:175px;object-fit:contain;background:#fff}
-.product .info{padding:15px}
-.product h3{margin:5px 0 10px}
-.muted{color:#a7b6ca;font-size:13px;line-height:1.8}
-.price{color:#4bbaff;font-size:19px;font-weight:bold;margin:12px 0}
-.panel{background:#111b2d;border:1px solid #2a405d;border-radius:15px;padding:20px;margin:20px 0}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
-.modalbox{background:#111b2d;padding:23px;border-radius:16px;width:100%;max-width:420px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-footer{text-align:center;color:#8ea1bb;padding:30px}
-.notice{padding:12px;border-radius:9px;background:#182c42;margin:12px 0;line-height:1.8}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>LAPTOP LAND | فروشگاه لپ‌تاپ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg:#10131d; --panel:#191e2b; --panel2:#202738;
+      --gold:#e9b95b; --text:#f5f6fa; --muted:#a4adbd;
+      --line:#30394c; --red:#ff6575; --green:#55d6a0;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1180px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#10131deF;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .logo{font-size:23px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+    .logo span{color:white}
+    .nav-actions{display:flex;gap:9px;align-items:center}
+    .btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .primary{background:var(--gold);color:#191919}
+    .secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+    .danger{background:#612b39;color:white}
+    .hero{padding:55px 0 35px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+    .hero-box{background:linear-gradient(135deg,#222b40,#171c29);border:1px solid var(--line);border-radius:24px;padding:35px}
+    .eyebrow{color:var(--gold);font-weight:800}
+    h1{font-size:clamp(30px,5vw,49px);line-height:1.5;margin:12px 0}
+    .hero p{color:var(--muted);line-height:2}
+    .hero-art{min-height:260px;border-radius:24px;background:radial-gradient(circle at 50% 45%,#45516a,#20283a 55%,#171c29);display:grid;place-items:center;border:1px solid var(--line);font-size:105px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 38px}
+    .feature{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:15px;text-align:center;color:var(--muted)}
+    .feature strong{display:block;color:var(--text);margin-bottom:5px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0}
+    h2{font-size:23px;margin:0}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+    .field{background:var(--panel);color:white;border:1px solid var(--line);border-radius:11px;padding:12px;outline:none;min-width:0}
+    .field:focus{border-color:var(--gold)}
+    .search{flex:1;min-width:180px}
+    .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .product{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+    .product:hover{transform:translateY(-4px);border-color:#8b713f}
+    .product-image{height:185px;background:#222b3b;display:grid;place-items:center;overflow:hidden;color:var(--gold);font-size:65px}
+    .product-image img{width:100%;height:100%;object-fit:cover}
+    .product-body{padding:17px}
+    .product h3{margin:0 0 7px;font-size:17px}
+    .muted{color:var(--muted);font-size:13px;line-height:1.8}
+    .price{color:var(--gold);font-size:19px;font-weight:900;margin:14px 0}
+    .product-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .product-actions .btn{flex:1;padding:9px 10px;font-size:13px}
+    .admin{margin:40px 0;background:var(--panel);border:1px solid #806638;border-radius:20px;padding:22px}
+    .admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+    .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+    .admin-form textarea{min-height:90px;resize:vertical}
+    .full{grid-column:1/-1}
+    .notice{color:#f5d99e;font-size:13px;line-height:1.9;margin-top:12px}
+    .status{padding:12px;border-radius:10px;background:var(--panel2);color:var(--muted);margin:14px 0}
+    .empty{text-align:center;padding:45px 15px;color:var(--muted);background:var(--panel);border-radius:15px;grid-column:1/-1}
+    footer{margin-top:50px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center}
+    .cart-count{display:inline-grid;place-items:center;background:#222;color:var(--gold);border-radius:20px;min-width:22px;height:22px;margin-right:5px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{min-height:170px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:540px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.logo{font-size:19px}.nav-actions .btn{padding:9px;font-size:12px}.products{grid-template-columns:1fr}.features{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}.hero-box{padding:23px}}
+  </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">💻 LAPTOP LAND</div>
-  <div class="actions">
-    <button class="secondary" onclick="showLogin()">ورود مدیر</button>
-    <button class="secondary" onclick="showCart()">سبد خرید <span id="cartCount">0</span></button>
-    <button id="logoutBtn" class="danger hidden" onclick="logout()">خروج مدیر</button>
+  <div class="container nav">
+    <div class="logo">LAPTOP <span>LAND</span></div>
+    <div class="nav-actions">
+      <button class="btn secondary" onclick="scrollToProducts()">محصولات</button>
+      <button class="btn primary" onclick="showCart()">سبد خرید <span class="cart-count" id="cartCount">0</span></button>
+    </div>
   </div>
 </header>
 
 <main class="container">
   <section class="hero">
-    <h1>به دنیای لپ‌تاپ خوش آمدید</h1>
-    <p>جدیدترین لپ‌تاپ‌ها، بررسی مشخصات و انتخاب هوشمندانه برای کار، تحصیل و بازی.</p>
-    <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
+    <div class="hero-box">
+      <div class="eyebrow">به دنیای تکنولوژی خوش آمدید</div>
+      <h1>لپ‌تاپ مناسب کار و زندگی تو</h1>
+      <p>مدل‌های متنوع لپ‌تاپ را ببین، مشخصات را بررسی کن و محصول موردنظرت را به سبد خرید اضافه کن.</p>
+      <button class="btn primary" onclick="scrollToProducts()">مشاهده محصولات</button>
+    </div>
+    <div class="hero-art">💻</div>
   </section>
 
-  <section id="adminPanel" class="panel hidden">
-    <h2>⚙️ پنل مدیریت LAPTOP LAND</h2>
-    <div class="notice">وضعیت: وارد حساب مدیر شده‌اید.</div>
-    <h3 id="formTitle">افزودن محصول جدید</h3>
-    <form id="productForm">
-      <input id="productName" placeholder="نام لپ‌تاپ" required>
-      <input id="productBrand" placeholder="برند">
-      <input id="productPrice" type="number" min="0" placeholder="قیمت به تومان" required>
-      <input id="productImage" type="url" placeholder="لینک تصویر محصول">
-      <textarea id="productDescription" placeholder="توضیحات محصول"></textarea>
-      <div class="actions">
-        <button type="submit">ذخیره محصول</button>
-        <button type="button" class="secondary" onclick="resetForm()">لغو ویرایش</button>
+  <section class="features">
+    <div class="feature"><strong>💻 تنوع محصولات</strong>مدل‌های متنوع لپ‌تاپ</div>
+    <div class="feature"><strong>🔎 جست‌وجوی آسان</strong>پیدا کردن محصول دلخواه</div>
+    <div class="feature"><strong>🛠️ مدیریت محصولات</strong>مدیریت فهرست فروشگاه</div>
+  </section>
+
+  <section id="shop">
+    <div class="section-head">
+      <h2>محصولات فروشگاه</h2>
+      <span class="muted" id="productCount">در حال دریافت...</span>
+    </div>
+    <div class="tools">
+      <input class="field search" id="searchInput" placeholder="جست‌وجوی نام یا برند..." oninput="renderProducts()">
+      <select class="field" id="brandFilter" onchange="renderProducts()">
+        <option value="">همه برندها</option>
+        <option>ASUS</option><option>Lenovo</option><option>HP</option>
+        <option>Acer</option><option>Apple</option><option>MSI</option><option>Dell</option>
+      </select>
+    </div>
+    <div id="status" class="status">در حال اتصال به فروشگاه...</div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="admin" id="adminPanel">
+    <div class="admin-top">
+      <div>
+        <div class="eyebrow">PUBLIC MANAGEMENT</div>
+        <h2>پنل مدیریت محصولات</h2>
       </div>
-    </form>
-  </section>
-
-  <section id="catalog">
-    <h2>محصولات فروشگاه</h2>
-    <div class="filters">
-      <input id="search" placeholder="جستجوی لپ‌تاپ..." oninput="renderProducts()">
+      <button class="btn secondary" onclick="clearForm()">محصول جدید</button>
     </div>
-    <div id="productList" class="products">
-      <p>در حال دریافت محصولات...</p>
+    <div class="notice">این پنل عمومی است. هر بازدیدکننده‌ای می‌تواند محصول اضافه کند، ویرایش کند یا حذف کند.</div>
+    <div class="admin-form">
+      <input class="field" id="pName" placeholder="نام محصول *">
+      <select class="field" id="pBrand">
+        <option value="">انتخاب برند</option>
+        <option>ASUS</option><option>Lenovo</option><option>HP</option>
+        <option>Acer</option><option>Apple</option><option>MSI</option><option>Dell</option>
+      </select>
+      <input class="field" id="pPrice" type="number" min="0" placeholder="قیمت به تومان *">
+      <input class="field" id="pImage" placeholder="لینک تصویر (اختیاری)">
+      <textarea class="field full" id="pDescription" placeholder="توضیحات محصول"></textarea>
+      <button class="btn primary full" id="saveButton" onclick="saveProduct()">افزودن محصول</button>
+      <button class="btn secondary full" onclick="clearForm()">پاک کردن فرم</button>
     </div>
+    <div id="adminStatus" class="muted"></div>
   </section>
 </main>
 
-<div id="loginModal" class="modal hidden">
-  <div class="modalbox">
-    <h2>ورود مدیر فروشگاه</h2>
-    <p class="muted">فقط حسابی که نقش مدیر دارد اجازه ورود به پنل را خواهد داشت.</p>
-    <form id="loginForm">
-      <label>ایمیل</label>
-      <input id="loginEmail" type="email" required placeholder="ایمیل مدیر">
-      <label>رمز عبور</label>
-      <input id="loginPassword" type="password" required placeholder="رمز حساب Supabase">
-      <button type="submit">ورود امن</button>
-      <button type="button" class="secondary" onclick="closeLogin()">انصراف</button>
-    </form>
-    <p id="loginMessage" class="muted"></p>
+<footer>
+  <div class="container">
+    <div class="logo">LAPTOP <span>LAND</span></div>
+    <p>فروشگاه تخصصی لپ‌تاپ | تجربه‌ای ساده در انتخاب تکنولوژی</p>
+    <small>© LAPTOP LAND</small>
   </div>
-</div>
-
-<div id="cartModal" class="modal hidden">
-  <div class="modalbox">
-    <h2>سبد خرید</h2>
-    <div id="cartItems"></div>
-    <button class="secondary" onclick="closeCart()">بستن</button>
-    <p class="muted">این سبد خرید فعلاً نمایشی است و سفارش یا پرداخت واقعی ثبت نمی‌کند.</p>
-  </div>
-</div>
-
-<footer>© LAPTOP LAND | فروشگاه تخصصی لپ‌تاپ</footer>
+</footer>
 
 <script>
-const SUPABASE_URL = "https://mzigtxzmyuapivtipodw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_eMFi0OiDcko8vElCd-cpxw_zrOagoMF";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const SUPABASE_URL = "https://mzigtxzmyuapivtipodw.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_eMFi0OiDcko8vElCd-cpxw_zrOagoMF";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let isAdmin = false;
-let products = [];
-let cart = [];
-let editingId = null;
+  let products = [];
+  let editingId = null;
+  let cart = [];
 
-function message(text){alert(text)}
-function showLogin(){
- document.getElementById('loginModal').classList.remove('hidden');
-}
-function closeLogin(){
- document.getElementById('loginModal').classList.add('hidden');
-}
-function showCart(){
- document.getElementById('cartModal').classList.remove('hidden');
- renderCart();
-}
-function closeCart(){
- document.getElementById('cartModal').classList.add('hidden');
-}
-function safe(value){
- return String(value ?? '').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-function money(value){
- return Number(value || 0).toLocaleString('fa-IR')+' تومان';
-}
+  const money = value => Number(value || 0).toLocaleString("fa-IR") + " تومان";
+  const el = id => document.getElementById(id);
 
-async function checkSession(){
- const {data:{session}} = await db.auth.getSession();
- if(!session){setAdmin(false);return}
- const {data,error} = await db.from('profiles')
- .select('role')
- .eq('id',session.user.id)
- .maybeSingle();
+  function setStatus(message, isError=false) {
+    el("status").textContent = message;
+    el("status").style.color = isError ? "#ff8792" : "#a4adbd";
+  }
 
- if(error || data?.role !== 'admin'){
-   await db.auth.signOut();
-   setAdmin(false);
-   return;
- }
- setAdmin(true);
-}
+  async function loadProducts() {
+    setStatus("در حال دریافت محصولات...");
+    const { data, error } = await db.from("products").select("*").order("created_at", {ascending:false});
+    if (error) {
+      setStatus("خطا در دریافت محصولات: " + error.message, true);
+      el("products").innerHTML = '<div class="empty">دریافت محصولات ناموفق بود. تنظیمات دیتابیس را بررسی کن.</div>';
+      return;
+    }
+    products = data || [];
+    setStatus(products.length ? "محصولات با موفقیت بارگذاری شدند." : "هنوز محصولی ثبت نشده است.");
+    renderProducts();
+  }
 
-function setAdmin(value){
- isAdmin = value;
- document.getElementById('adminPanel').classList.toggle('hidden',!value);
- document.getElementById('logoutBtn').classList.toggle('hidden',!value);
- renderProducts();
-}
+  function renderProducts() {
+    const query = el("searchInput").value.trim().toLowerCase();
+    const brand = el("brandFilter").value;
+    const filtered = products.filter(p =>
+      ((p.name || "").toLowerCase().includes(query) || (p.brand || "").toLowerCase().includes(query)) &&
+      (!brand || p.brand === brand)
+    );
+    el("productCount").textContent = filtered.length.toLocaleString("fa-IR") + " محصول";
+    if (!filtered.length) {
+      el("products").innerHTML = '<div class="empty">محصولی پیدا نشد.</div>';
+      return;
+    }
+    el("products").innerHTML = filtered.map(p => `
+      <article class="product">
+        <div class="product-image">
+          ${p.image_url ? `<img src="${escapeAttr(p.image_url)}" alt="${escapeAttr(p.name)}" onerror="this.style.display='none'">` : "💻"}
+        </div>
+        <div class="product-body">
+          <h3>${escapeHtml(p.name)}</h3>
+          <div class="muted">${escapeHtml(p.brand || "بدون برند")}</div>
+          <p class="muted">${escapeHtml(p.description || "توضیحاتی ثبت نشده است.")}</p>
+          <div class="price">${money(p.price)}</div>
+          <div class="product-actions">
+            <button class="btn primary" onclick="addToCart('${p.id}')">افزودن به سبد</button>
+            <button class="btn secondary" onclick="editProduct('${p.id}')">ویرایش</button>
+            <button class="btn danger" onclick="deleteProduct('${p.id}')">حذف</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
 
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const email=document.getElementById('loginEmail').value.trim();
- const password=document.getElementById('loginPassword').value;
- const output=document.getElementById('loginMessage');
- output.textContent='در حال بررسی اطلاعات...';
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+  }
+  function escapeAttr(value) { return escapeHtml(value); }
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){
-   output.textContent='ورود ناموفق بود: '+error.message;
-   return;
- }
- const {data:profile,error:profileError}=await db.from('profiles')
- .select('role').eq('id',data.user.id).maybeSingle();
+  function clearForm() {
+    editingId = null;
+    el("pName").value = "";
+    el("pBrand").value = "";
+    el("pPrice").value = "";
+    el("pImage").value = "";
+    el("pDescription").value = "";
+    el("saveButton").textContent = "افزودن محصول";
+    el("adminStatus").textContent = "";
+  }
 
- if(profileError || profile?.role!=='admin'){
-   await db.auth.signOut();
-   output.textContent='این حساب اجازه مدیریت فروشگاه را ندارد.';
-   return;
- }
- closeLogin();
- setAdmin(true);
- message('ورود مدیر با موفقیت انجام شد.');
-});
+  function editProduct(id) {
+    const p = products.find(item => String(item.id) === String(id));
+    if (!p) return;
+    editingId = p.id;
+    el("pName").value = p.name || "";
+    el("pBrand").value = p.brand || "";
+    el("pPrice").value = p.price || "";
+    el("pImage").value = p.image_url || "";
+    el("pDescription").value = p.description || "";
+    el("saveButton").textContent = "ذخیره تغییرات";
+    el("adminStatus").textContent = "در حال ویرایش: " + p.name;
+    el("adminPanel").scrollIntoView({behavior:"smooth"});
+  }
 
-async function logout(){
- await db.auth.signOut();
- setAdmin(false);
- message('از حساب مدیر خارج شدید.');
-}
+  async function saveProduct() {
+    const name = el("pName").value.trim();
+    const brand = el("pBrand").value;
+    const price = Number(el("pPrice").value);
+    const image_url = el("pImage").value.trim();
+    const description = el("pDescription").value.trim();
 
-async function loadProducts(){
- const list=document.getElementById('productList');
- list.innerHTML='<p>در حال دریافت محصولات...</p>';
- const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
- if(error){
-   list.innerHTML='<p>خطا در دریافت محصولات: '+safe(error.message)+'</p>';
-   return;
- }
- products=data || [];
- renderProducts();
-}
+    if (!name || !Number.isFinite(price) || price <= 0) {
+      el("adminStatus").textContent = "نام و قیمت معتبر را وارد کن.";
+      return;
+    }
+    if (image_url && !/^https?:\/\//i.test(image_url)) {
+      el("adminStatus").textContent = "لینک تصویر باید با http یا https شروع شود.";
+      return;
+    }
 
-function renderProducts(){
- const term=document.getElementById('search').value.trim().toLowerCase();
- const filtered=products.filter(p=>
- (p.name||'').toLowerCase().includes(term) ||
- (p.brand||'').toLowerCase().includes(term)
- );
- const list=document.getElementById('productList');
- if(!filtered.length){
-   list.innerHTML='<p>هنوز محصولی ثبت نشده است.</p>';
-   return;
- }
- list.innerHTML=filtered.map(p=>`
- <article class="product">
-  <img src="${safe(p.image_url || 'https://placehold.co/600x400/edf2f7/334155?text=Laptop')}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/600x400?text=Laptop'">
-  <div class="info">
-   <h3>${safe(p.name)}</h3>
-   <div class="muted">${safe(p.brand || 'بدون برند')}</div>
-   <p class="muted">${safe(p.description || '')}</p>
-   <div class="price">${money(p.price)}</div>
-   <div class="actions">
-    <button onclick="addCart(${Number(p.id)})">افزودن به سبد</button>
-    ${isAdmin ? `<button class="secondary" onclick="editProduct(${Number(p.id)})">ویرایش</button><button class="danger" onclick="deleteProduct(${Number(p.id)})">حذف</button>`:''}
-   </div>
-  </div>
- </article>`).join('');
-}
+    el("saveButton").disabled = true;
+    el("adminStatus").textContent = "در حال ذخیره...";
+    const record = {name, brand, price, image_url, description};
 
-document.getElementById('productForm').addEventListener('submit',async e=>{
- e.preventDefault();
- if(!isAdmin){message('دسترسی مدیر لازم است.');return}
- const item={
-  name:document.getElementById('productName').value.trim(),
-  brand:document.getElementById('productBrand').value.trim(),
-  price:Number(document.getElementById('productPrice').value),
-  image_url:document.getElementById('productImage').value.trim() || null,
-  description:document.getElementById('productDescription').value.trim()
- };
- let result;
- if(editingId){
-   result=await db.from('products').update(item).eq('id',editingId);
- }else{
-   result=await db.from('products').insert(item);
- }
- if(result.error){message('خطا: '+result.error.message);return}
- resetForm();
- await loadProducts();
- message('محصول با موفقیت ذخیره شد.');
-});
+    let result;
+    if (editingId) {
+      result = await db.from("products").update(record).eq("id", editingId);
+    } else {
+      result = await db.from("products").insert(record);
+    }
 
-function editProduct(id){
- if(!isAdmin)return;
- const p=products.find(x=>Number(x.id)===id);
- if(!p)return;
- editingId=id;
- document.getElementById('productName').value=p.name||'';
- document.getElementById('productBrand').value=p.brand||'';
- document.getElementById('productPrice').value=p.price||0;
- document.getElementById('productImage').value=p.image_url||'';
- document.getElementById('productDescription').value=p.description||'';
- document.getElementById('formTitle').textContent='ویرایش محصول';
- document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});
-}
-function resetForm(){
- editingId=null;
- document.getElementById('productForm').reset();
- document.getElementById('formTitle').textContent='افزودن محصول جدید';
-}
-async function deleteProduct(id){
- if(!isAdmin || !confirm('از حذف این محصول مطمئن هستید؟'))return;
- const {error}=await db.from('products').delete().eq('id',id);
- if(error){message('خطا: '+error.message);return}
- await loadProducts();
- message('محصول حذف شد.');
-}
-function addCart(id){
- const p=products.find(x=>Number(x.id)===id);
- if(!p)return;
- cart.push(p);
- document.getElementById('cartCount').textContent=cart.length;
- message('به سبد خرید اضافه شد.');
-}
-function renderCart(){
- document.getElementById('cartItems').innerHTML=cart.length
- ? cart.map(p=>`<div class="notice">${safe(p.name)} — ${money(p.price)}</div>`).join('')
- : '<p>سبد خرید خالی است.</p>';
-}
+    el("saveButton").disabled = false;
+    if (result.error) {
+      el("adminStatus").textContent = "خطا: " + result.error.message;
+      return;
+    }
+    el("adminStatus").textContent = "عملیات با موفقیت انجام شد.";
+    clearForm();
+    await loadProducts();
+  }
 
-db.auth.onAuthStateChange(()=>{});
-(async()=>{
- await checkSession();
- await loadProducts();
-})();
+  async function deleteProduct(id) {
+    const p = products.find(item => String(item.id) === String(id));
+    if (!p || !confirm("محصول «" + p.name + "» حذف شود؟")) return;
+    const {error} = await db.from("products").delete().eq("id", id);
+    if (error) {
+      alert("خطا در حذف: " + error.message);
+      return;
+    }
+    await loadProducts();
+  }
+
+  function addToCart(id) {
+    const p = products.find(item => String(item.id) === String(id));
+    if (!p) return;
+    cart.push(p);
+    el("cartCount").textContent = cart.length.toLocaleString("fa-IR");
+    alert("محصول به سبد خرید اضافه شد.");
+  }
+
+  function showCart() {
+    if (!cart.length) {
+      alert("سبد خرید خالی است.");
+      return;
+    }
+    const total = cart.reduce((sum,p) => sum + Number(p.price || 0), 0);
+    const lines = cart.map((p,i) => (i+1) + ". " + p.name + " - " + money(p.price)).join("\n");
+    alert("سبد خرید:\n" + lines + "\n\nجمع کل: " + money(total) + "\n\nاین سبد فعلاً نمایشی است و سفارش ثبت نمی‌کند.");
+  }
+
+  function scrollToProducts() {
+    el("shop").scrollIntoView({behavior:"smooth"});
+  }
+
+  loadProducts();
 </script>
 </body>
 </html>
